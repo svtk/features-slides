@@ -21,6 +21,7 @@ Kotlin from the perspective of agentic development
 
 ---
 layout: important
+mascot: thinking
 kodee: false
 ---
 
