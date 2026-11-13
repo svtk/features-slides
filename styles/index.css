@@ -1,0 +1,289 @@
+/*
+ * Title, section, important and closing layouts (layouts/*.vue), after the
+ * "Kotlin Talk Template — Light & Dark" design. Every value is in the
+ * design's 1920×1080 pixels; KtStage scales the stage to the Slidev canvas.
+ * Fonts stay the Kotlin theme's own sans and mono.
+ */
+
+:root {
+  --kt-ink: #150E28;
+  --kt-muted: #4A4560;
+  --kt-accent: #6B3CF0;
+  --kt-important: #D81E4B;
+  --kt-bg: #FFFFFF;
+  --kt-panel-a: #F4F0FF;
+  --kt-panel-b: #FCEFF7;
+  --kt-panel-grid: rgb(127 82 255 / 22%);
+  --kt-gradient: linear-gradient(90deg, #7F52FF 0%, #C811E1 55%, #E54857 100%);
+}
+
+html.dark {
+  --kt-ink: #EEECF3;
+  --kt-muted: #B9B3CC;
+  --kt-accent: #A98BFF;
+  --kt-important: #EEECF3;
+  --kt-bg: #150E28;
+  --kt-panel-a: #221741;
+  --kt-panel-b: #2C1538;
+  --kt-panel-grid: rgb(169 139 255 / 22%);
+}
+
+/* The theme's purple bottom border does not belong on these full-bleed slides. */
+.slidev-slide-content:has(.kt-layout) {
+  border-bottom: none;
+}
+
+.slidev-layout.kt-layout {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+  background: var(--kt-bg);
+  color: var(--kt-ink);
+}
+
+.kt-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: top left;
+}
+
+.kt-stage p {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.kt-mascot {
+  position: absolute;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* Shared text roles */
+
+.kt-eyebrow {
+  @apply font-mono;
+  font-size: 24px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--kt-accent);
+}
+
+.kt-body {
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+}
+
+.kt-layout .kt-body :is(h1, h2) {
+  margin: 0;
+  font-weight: 700;
+  color: var(--kt-ink);
+}
+
+.kt-layout .kt-body p {
+  font-size: 34px;
+  color: var(--kt-muted);
+}
+
+/* The short gradient bar under a title-slide or closing heading. */
+.kt-title .kt-body h1::after,
+.kt-closing .kt-body h1::after {
+  content: '';
+  display: block;
+  width: 89px;
+  height: 8px;
+  margin-top: 34px;
+  background: var(--kt-gradient);
+}
+
+/* Golden-spiral panel */
+
+.kt-panel {
+  position: absolute;
+  top: 0;
+  width: 667px;
+  height: 1080px;
+}
+
+.kt-panel--mirrored {
+  transform: scaleX(-1);
+}
+
+.kt-panel-fill-a { stop-color: var(--kt-panel-a); }
+.kt-panel-fill-b { stop-color: var(--kt-panel-b); }
+
+.kt-panel-grid {
+  fill: none;
+  stroke: var(--kt-panel-grid);
+  stroke-width: 2;
+}
+
+.kt-panel-spiral {
+  fill: none;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+/* Title */
+
+.kt-title-panel { left: 1253px; }
+
+.kt-title-mascot {
+  left: 1296px;
+  top: 452px;
+  width: 580px;
+  height: 580px;
+}
+
+.kt-title-column {
+  position: absolute;
+  inset: 128px auto 128px 144px;
+  width: 1009px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.kt-title-top {
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+}
+
+.kt-layout.kt-title .kt-body h1 {
+  font-size: var(--kt-title-size, 144px);
+  line-height: 1.0;
+  letter-spacing: -3px;
+}
+
+.kt-speaker {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kt-speaker-name {
+  font-size: 34px;
+  font-weight: 600;
+}
+
+.kt-speaker-role {
+  @apply font-mono;
+  font-size: 24px;
+  color: var(--kt-muted);
+}
+
+/* Section */
+
+.kt-section-rule {
+  position: absolute;
+  top: 666px;
+  left: 0;
+  width: 1920px;
+  height: 3px;
+  background: #7F52FF;
+}
+
+.kt-section-mascot {
+  left: 1216px;
+  top: 352px;
+  width: 560px;
+  height: 560px;
+}
+
+.kt-section-body {
+  position: absolute;
+  left: 144px;
+  width: 1000px;
+  top: 0;
+  height: 1080px;
+  display: grid;
+  grid-template-rows: 613px 109px auto;
+  gap: 0;
+}
+
+.kt-layout.kt-section .kt-body h1 {
+  grid-row: 1;
+  align-self: end;
+  font-size: 89px;
+  line-height: 1.05;
+  letter-spacing: -2px;
+}
+
+.kt-layout.kt-section .kt-body p {
+  grid-row: 3;
+}
+
+/* Important */
+
+.kt-important-mascot {
+  left: 1150px;
+  top: 220px;
+  width: 640px;
+  height: 640px;
+}
+
+.kt-important-column {
+  position: absolute;
+  inset: 128px 144px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 34px;
+}
+
+.kt-layout.kt-important .kt-body :is(h1, h2) {
+  width: 960px;
+  font-size: 89px;
+  line-height: 1.05;
+  letter-spacing: -2px;
+  color: var(--kt-important);
+}
+
+.kt-layout.kt-important .kt-body p {
+  width: 960px;
+}
+
+/* Closing */
+
+.kt-closing-panel { left: 0; }
+
+.kt-closing-mascot {
+  left: 83px;
+  top: 481px;
+  width: 500px;
+  height: 500px;
+}
+
+.kt-closing-column {
+  position: absolute;
+  top: 128px;
+  bottom: 128px;
+  right: 144px;
+  width: 965px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 34px;
+}
+
+.kt-layout.kt-closing .kt-body h1 {
+  font-size: 144px;
+  line-height: 1.0;
+  letter-spacing: -3px;
+}
+
+.kt-links {
+  display: grid;
+  grid-template-columns: 144px 821px;
+  gap: 21px 0;
+  align-items: baseline;
+}
+
+.kt-link-value {
+  font-size: 34px;
+  color: var(--kt-ink);
+}
