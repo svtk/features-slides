@@ -25,39 +25,69 @@ mascot: thinking
 kodee: false
 ---
 
-# When an agent writes most of your code, does the language still matter?
-
-<v-click>
-
-**Yes**, but probably for different reasons than before.
-
-</v-click>
-
-<!--
-Before: the language mattered for how pleasant it was to write and read by hand. Now the agent writes; we review and trust.
--->
+# When an agent writes most of your code, does the language still matter?..
 
 ---
+kodee: false
+---
 
-# The language is part of the agent harness
+# Agent = Model + Harness
 
-<v-clicks>
+<div class="grid grid-cols-[1fr_1.4fr] gap-8 items-center mt-8">
+  <HorseTerms />
+  <img src="./images/horse-harness.svg" alt="A horse pulling a racing cart, a driver holding the reins" class="w-full" />
+</div>
 
-- **The type system sets the guardrails**: whole classes of mistakes don't compile
-- **The compiler is the feedback loop**: fast, inexpensive, and runs on every change
-- **The code stays readable**: easier for a human to review and trust
+---
+kodee: false
+---
 
-</v-clicks>
+# Agent = Model + Harness
 
-```mermaid {scale: 0.8}
-flowchart LR
-    A[Agent writes code] --> C[Compiler checks it]
-    C -- error --> A
-    C -- builds --> R[Human reviews]
-```
+<div class="grid grid-cols-[400px_310px] gap-16 items-center justify-center mt-10">
+  <AgentLoop />
+  <HarnessParts />
+</div>
 
 <!--
-The agent gets the error message in seconds, without running tests or the app. A precise compiler message is the cheapest feedback an agent can get.
+A loop that lets the model act, plus everything that keeps it useful and safe.
+Think: plans the next change
+Act: edits a file, runs the tests
+Observe: reads errors and test output
+
+Instructions: system prompt, project notes, Claude.md
+Tools: read/edit files, run shell commands and tests, use git
+Content and memory: finding the relevant files in the repo, compacting long sessions
+Guardrails: asking before risky commands or a push, running in a sandbox
+-->
+
+
+---
+kodee: false
+---
+
+# The language becomes part of the agent harness
+
+<div class="mt-20">
+  <LangFlow />
+</div>
+
+---
+kodee: false
+---
+
+# The language becomes part of the agent harness
+
+<div class="flex flex-col gap-7 w-190 mx-auto mt-14">
+  <LangPair v-click lang="Compiler" lang-icon="i-ph-gear-six" harness="Feedback loop" harness-icon="i-ph-arrows-clockwise" />
+  <LangPair v-click lang="Type system" lang-icon="i-ph-brackets-curly" harness="Guardrails" harness-icon="i-ph-lock-simple" />
+  <LangPair v-click lang="Language ecosystem" lang-icon="i-ph-package" harness="Toolset" harness-icon="i-ph-wrench" />
+</div>
+
+<!--
+The compiler <-> the feedback loop
+The type system <-> the guardrails
+The language ecosystem <-> the toolset
 -->
 
 ---

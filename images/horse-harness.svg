@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="850" viewBox="0 0 1280 756" role="img" aria-labelledby="title desc">
+<title id="title">Horse and harness</title>
+<desc id="desc">A friendly amber horse trots to the left, pulling a lightweight racing cart. A driver in a purple helmet and jacket holds the reins. Rounded geometric shapes, ring eyes, flat colors, and a transparent background.</desc>
+<g stroke-linecap="round" stroke-linejoin="round">
+  <!-- Far limbs and tail -->
+  <g id="far-legs" fill="none" stroke="#B7763C" stroke-width="31">
+    <path d="M366 406 C375 448 406 468 430 492 Q439 504 424 517 L379 552"/>
+    <path d="M636 407 L676 464 Q683 474 668 487 L627 521 L649 554"/>
+  </g>
+  <g fill="none" stroke="#282B33" stroke-width="33">
+    <path d="M380 552 L392 567"/>
+    <path d="M647 552 L665 560"/>
+  </g>
+  <path id="tail" d="M674 309 C733 301 746 323 741 347 C736 370 755 381 777 375" fill="none" stroke="#282B33" stroke-width="34"/>
+  <!-- Near limbs use the same rounded, unoutlined construction as Kodee -->
+  <g id="near-legs" fill="none" stroke="#DF9B50" stroke-width="36">
+    <path d="M356 408 Q336 459 284 499 L197 582 Q166 611 132 625"/>
+    <path d="M612 415 C592 461 566 504 583 539 L546 589 L498 637"/>
+  </g>
+  <g id="near-hooves" fill="none" stroke="#282B33" stroke-width="37">
+    <path d="M132 625 L112 636"/>
+    <path d="M498 637 L476 647"/>
+  </g>
+  <!-- Rounded horse silhouette -->
+  <path id="horse" fill="#DF9B50" d="M357 445 C323 439 299 407 303 365 L258 258 L233 210 L207 224 Q176 240 147 229 L96 210 Q77 204 83 186 Q88 171 105 156 L162 105 L174 69 Q180 48 191 65 L210 96 L225 78 Q243 59 243 81 L240 109 C277 143 302 173 334 213 L394 277 C442 262 566 262 628 282 C679 298 709 330 709 374 C709 420 669 452 611 456 L357 445Z"/>
+  <path id="mane" fill="#282B33" d="M240 109 C278 143 304 172 334 213 L373 266 Q357 277 341 270 C318 218 280 169 228 133Z"/>
+  <path id="near-ear" fill="#DF9B50" d="M175 110 L176 72 Q180 55 189 69 L209 103Z"/>
+  <path id="ear-inner" d="M184 84 L193 104" fill="none" stroke="#B7763C" stroke-width="8"/>
+  <path id="muzzle" fill="#F7D9AD" d="M103 160 L136 195 Q144 207 132 219 L96 210 Q77 204 83 186 Q88 171 103 160Z"/>
+  <path id="nostril" d="M98 188 L106 183" fill="none" stroke="#282B33" stroke-width="7"/>
+  <path id="smile" d="M115 214 Q127 216 135 208" fill="none" stroke="#282B33" stroke-width="5"/>
+  <!-- A round dark eye patch echoes Kodee's black face panel -->
+  <rect id="eye-panel" x="157" y="126" width="59" height="53" rx="17" transform="rotate(-8 186 152)" fill="#282B33"/>
+  <circle cx="184" cy="150" r="17" fill="#FFFFFF"/>
+  <circle cx="181.5" cy="149" r="10.8" fill="#282B33"/>
+  <!-- Purple saddle cloth and broad girth -->
+  <path id="saddle-cloth" d="M413 276 Q477 269 543 279 L568 380 Q571 397 550 400 L420 394Z" fill="#7F52FF"/>
+  <path d="M431 285 L534 288 L555 377 Q558 388 545 389 L430 384" fill="none" stroke="#F7F1E7" stroke-width="5"/>
+  <path id="girth" d="M449 280 L443 444" fill="none" stroke="#282B33" stroke-width="19"/>
+  <rect x="432" y="411" width="23" height="24" rx="4" fill="#F7D9AD"/>
+  <rect x="437" y="416" width="13" height="14" rx="2" fill="#282B33"/>
+  <!-- Harness -->
+  <g id="bridle" fill="none" stroke="#282B33" stroke-width="9">
+    <path d="M222 123 L204 191 L140 224"/>
+    <path d="M107 158 L144 207"/>
+    <path d="M147 123 L162 135"/>
+    <path d="M204 191 L246 246"/>
+  </g>
+  <g id="breast-collar" fill="none" stroke="#282B33" stroke-width="13">
+    <path d="M265 270 L323 351 L417 322"/>
+    <path d="M317 307 L354 277"/>
+  </g>
+  <circle cx="204" cy="191" r="7" fill="#F7D9AD" stroke="#282B33" stroke-width="4"/>
+  <!-- Cart frame and a single visible wheel in side elevation -->
+  <g id="cart-frame" fill="none" stroke="#282B33">
+    <path d="M369 328 Q644 354 1019 478" stroke-width="14"/>
+    <path d="M414 365 L881 478 L1095 583" stroke-width="10"/>
+    <path d="M1018 478 L1184 478" stroke-width="16"/>
+    <path d="M1162 479 L1095 583" stroke-width="12"/>
+  </g>
+  <circle cx="369" cy="328" r="10" fill="#F7D9AD" stroke="#282B33" stroke-width="5"/>
+  <g id="wheel">
+    <circle cx="1095" cy="583" r="103" fill="none" stroke="#282B33" stroke-width="18"/>
+    <g stroke="#282B33" stroke-width="7" fill="none">
+      <path d="M1095 486 L1095 680"/>
+      <path d="M998 583 L1192 583"/>
+      <path d="M1026 514 L1164 652"/>
+      <path d="M1164 514 L1026 652"/>
+    </g>
+    <circle cx="1095" cy="583" r="17" fill="#7F52FF" stroke="#282B33" stroke-width="7"/>
+  </g>
+  <!-- Driver: a few bold shapes, ring eye, and a rounded helmet -->
+  <path id="far-trouser" d="M1154 458 L1053 455 L992 494" fill="none" stroke="#D7DAD8" stroke-width="36"/>
+  <path id="far-boot" d="M992 494 L967 505" fill="none" stroke="#282B33" stroke-width="23"/>
+  <path id="neck" d="M1108 306 L1116 340" fill="none" stroke="#F7BF9E" stroke-width="24"/>
+  <path id="jacket" d="M1110 323 Q1141 323 1160 351 Q1179 387 1183 451 Q1157 466 1112 451 L1064 385 L1083 346 Q1093 328 1110 323Z" fill="#7F52FF"/>
+  <path id="jacket-stripe" d="M1134 343 Q1157 364 1164 399" fill="none" stroke="#F7F1E7" stroke-width="8"/>
+  <path id="near-trouser" d="M1159 452 L1043 430 L974 475" fill="none" stroke="#DEEBE5" stroke-width="42"/>
+  <path id="near-boot" d="M974 475 L945 487" fill="none" stroke="#282B33" stroke-width="25"/>
+  <path id="face" d="M1060 267 Q1051 285 1057 304 Q1062 324 1081 326 L1100 317 Q1118 305 1117 283 L1107 263Z" fill="#F7BF9E"/>
+  <path id="face-panel" d="M1056 277 L1093 279 L1090 302 Q1075 309 1057 297Z" fill="#282B33"/>
+  <circle cx="1072" cy="289" r="9.3" fill="#FFFFFF"/>
+  <circle cx="1070.5" cy="288.8" r="5.6" fill="#282B33"/>
+  <path d="M1064 313 Q1069 316 1074 313" fill="none" stroke="#282B33" stroke-width="3"/>
+  <path id="helmet" d="M1048 270 Q1044 228 1085 222 Q1128 219 1136 257 L1138 278Z" fill="#7F52FF"/>
+  <path id="helmet-stripe" d="M1063 255 Q1068 236 1085 232" fill="none" stroke="#F7F1E7" stroke-width="8"/>
+  <path id="visor" d="M1034 271 L1129 277" fill="none" stroke="#282B33" stroke-width="11"/>
+  <path id="helmet-strap" d="M1110 282 L1096 319" fill="none" stroke="#282B33" stroke-width="6"/>
+  <!-- Reins end in the driver's hand -->
+  <g id="reins" fill="none" stroke="#282B33" stroke-width="5.5">
+    <path d="M205 189 C422 189 716 240 994 356"/>
+    <path d="M205 196 C440 235 738 278 995 363"/>
+  </g>
+  <path id="arm" d="M1101 358 L1071 382 Q1064 387 1052 384 L1006 366" fill="none" stroke="#7F52FF" stroke-width="33"/>
+  <path id="hand" d="M1006 366 L989 360" fill="none" stroke="#F7BF9E" stroke-width="24"/>
+</g>
+</svg>

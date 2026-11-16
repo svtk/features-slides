@@ -106,6 +106,8 @@ html.dark {
   top: 0;
   width: 667px;
   height: 1080px;
+  /* The spiral is tangent to the panel edges; let its stroke show in full there. */
+  overflow: visible;
 }
 
 .kt-panel--mirrored {
@@ -131,11 +133,13 @@ html.dark {
 
 .kt-title-panel { left: 1253px; }
 
+/* Kodee walks up the mirrored spiral's big arc, its front foot on the line,
+   waving towards the title. */
 .kt-title-mascot {
-  left: 1296px;
-  top: 452px;
-  width: 580px;
-  height: 580px;
+  left: 1253px;
+  top: 378px;
+  width: 690px;
+  height: 690px;
 }
 
 .kt-title-column {
@@ -286,4 +290,11 @@ html.dark {
 .kt-link-value {
   font-size: 34px;
   color: var(--kt-ink);
+}
+
+/* A muted line right under a slide's h1. */
+.slidev-layout .subtitle {
+  margin-top: 0.25rem;
+  font-size: 1.15rem;
+  color: var(--kt-muted);
 }
