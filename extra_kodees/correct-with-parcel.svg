@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1100" viewBox="100 100 900 550" role="img" aria-labelledby="title desc"><title id="title">Happy purple Kodee with the correct purple mug</title><desc id="desc">The purple Kodee who was waiting now holds his purple mug happily, with joyful arched eyes and a broad smile. He holds the mug by its handle with one hand while his other arm hangs naturally at his side. His opened parcel sits beside him, showing that the delivery problem is solved.</desc><g id="opened-parcel" stroke="#000000" stroke-width="3.5" stroke-linejoin="round" transform="translate(42 -112.09062)">
+  
+  <path id="back-flap" fill="#E7BC85" d="M710 540 L728 493 L882 515 L864 562Z" />
+  <path id="left-flap" fill="#F5D6A9" d="M660 580 L710 540 L658 515 L608 555Z" />
+  <path id="front-of-box" fill="#E7BC85" d="M660 580 L814 602 V722 L660 700Z" />
+  <path id="side-of-box" fill="#D9A36D" d="M814 602 L864 562 V682 L814 722Z" />
+  <path id="empty-interior" fill="#9D6C43" d="M660 580 L710 540 L864 562 L814 602Z" />
+  <path d="M710 540 L722 574 L814 602" fill="none" stroke="#79502F" stroke-width="2.5" />
+  
+  <path id="packing-paper" fill="#FFFFFF" d="M683 574 L680 550 L697 558 L709 540 L724 559 L741 550 L751 576 L775 587 L739 591Z" stroke-width="2.5" />
+  <path d="M697 558 L708 574 M724 559 L718 580" fill="none" stroke="#D9D4CE" stroke-width="2.5" stroke-linecap="round" />
+  <path id="right-flap" fill="#E7BC85" d="M864 562 L814 602 L879 635 L929 595Z" />
+  <path id="front-flap" fill="#F5D6A9" d="M660 580 L814 602 L797 652 L643 630Z" />
+  <path id="torn-tape-on-front-flap" fill="#FFF0CF" stroke-width="2" d="M724 589 L748 593 L733 643 L728 639 L722 642 L717 637 L710 640Z" />
+  <path id="torn-tape-on-back-flap" fill="#FFF0CF" stroke-width="2" d="M784 501 L808 504 L790 551 L784 546 L778 549 L773 544 L767 548Z" />
+  <g id="shipping-label" transform="translate(697 657) rotate(8)">
+    <rect width="63" height="34" rx="3" fill="#FFFFFF" stroke-width="2" />
+    <path d="M10 10 H51 M10 17 H39 M10 24 H45" fill="none" stroke-width="2.5" stroke-linecap="round" />
+  </g>
+</g>
+<g id="legs" transform="translate(385.79031 415.66719) scale(3.764383562) translate(-70.5 -87.5)"><path fill="#7F52FF" d="M52.5,139.1h-8.7c-2.5,0-4.6-2.1-4.6-4.6s2.1-4.6,4.6-4.6h5.1l11.5-45.6c0.6-2.5,3.1-4,5.6-3.3      c2.5,0.6,4,3.1,3.3,5.6L57,135.6C56.5,137.6,54.6,139.1,52.5,139.1z" /><path fill="#7F52FF" d="M97.2,139.1h-8.7c-2.1,0-4-1.4-4.5-3.5L71.7,86.5c-0.6-2.5,0.9-5,3.3-5.6c2.5-0.6,5,0.9,5.6,3.3l11.5,45.6      h5.1c2.5,0,4.6,2.1,4.6,4.6S99.8,139.1,97.2,139.1z" /></g><g id="arms-behind-mug"><path id="relaxed-right-arm" fill="#7F52FF" d="M5.6,110.4c-0.3,0-0.5,0-0.8-0.1c-2.5-0.4-4.2-2.8-3.8-5.3c0.1-0.4,1.9-11,9.6-22.3     c8.4-12.3,20-20.9,20.5-21.3c2.1-1.5,4.9-1.1,6.4,1c1.5,2.1,1.1,4.9-1,6.4c-0.1,0.1-10.9,8-18.3,19c-6.5,9.6-8.1,18.6-8.1,18.7     C9.7,108.8,7.8,110.4,5.6,110.4z" transform="translate(250 360) scale(3.764383562) translate(-33.8 -65.1)" /><path d="M540 360 C600 414 634 450 611 480 L593 493" fill="none" stroke="#7F52FF" stroke-width="38" stroke-linecap="round" stroke-linejoin="round" id="mug-holding-left-arm" /></g>
+<g id="head" transform="rotate(3 394 345) translate(-3 -26)"><path fill="#7F52FF" d="M273.3,450l257-17.4c20-1.4,35.1-18.7,33.8-38.7l-13.7-203.2c-2.2-32.5-40.6-48.6-65.3-27.4l-88.1,75.5      c-5,4.3-12.2,4.8-17.7,1.2L282,177.1c-27.4-17.7-63.3,3.4-61.1,35.9l13.7,203.1C236,436.2,253.3,451.3,273.3,450z" /><path fill="#000000" d="M517.2,410.9L283,426.6c-15.4,1-28.8-10.6-29.8-26.1l-7-103.7c-1-15.4,10.6-28.8,26.1-29.8l234.2-15.7       c15.4-1,28.8,10.6,29.8,26.1l7,103.7C544.3,396.5,532.6,409.8,517.2,410.9z" /><path d="M294 343 C291 291 371 285 375 337" fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" /><path d="M413 335 C410 283 490 277 494 329" fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" /><path id="happy-smile" fill="#FFFFFF" d="M365 375 Q396 383 427 371 C423 407 379 411 365 375Z" /></g><g id="purple-mug" stroke-linejoin="round">
+  <path id="handle-outline" d="M557 468 H577 C616 468 616 521 577 521 H557" fill="none" stroke="#000000" stroke-width="22" />
+  <path id="handle" d="M557 468 H577 C616 468 616 521 577 521 H557" fill="none" stroke="#7F52FF" stroke-width="15" />
+  <path id="cup" fill="#7F52FF" stroke="#000000" stroke-width="3.5" d="M440 451 H565 L559 530 C558 550 547 557 503 557 C460 557 448 550 447 530Z" />
+  <ellipse id="rim" cx="502.5" cy="451" rx="62.5" ry="13" fill="#B69BFF" stroke="#000000" stroke-width="3.5" />
+  <ellipse id="inside-cup" cx="502.5" cy="451" rx="51" ry="6.5" fill="#4C2899" />
+</g>
+<g id="hands"><path d="M603 484 L589 497" fill="none" stroke="#7F52FF" stroke-width="29" stroke-linecap="round" stroke-linejoin="round" /></g>
+</svg>

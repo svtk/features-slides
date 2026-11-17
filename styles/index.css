@@ -298,3 +298,22 @@ html.dark {
   font-size: 1.15rem;
   color: var(--kt-muted);
 }
+
+/*
+ * `<div class="error-below">` around a fence with an `[!error …]` mark puts
+ * the diagnostic on its own line under the code, inside the code box,
+ * instead of after the end of the line, where a long message runs out of
+ * the box. The box grows by one line to hold it.
+ */
+.error-below .slidev-code {
+  padding-bottom: calc(8px + 1.5em) !important;
+}
+
+.error-below .inline-compiler-error-message {
+  left: 9px !important;
+  top: auto !important;
+  /* wrapper margin (4px) + border (1px) + pre padding (8px) */
+  bottom: 13px !important;
+  max-width: none !important;
+  transform: none !important;
+}

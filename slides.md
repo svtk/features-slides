@@ -4,7 +4,7 @@ theme: kotlin
 title: Is Your Programming Language Now a Harness for AI Agents?
 transition: fade
 themeConfig:
-  kodee: greeting
+#  kodee: greeting
 layout: title
 kodee: false
 titleSize: 96px
@@ -61,6 +61,18 @@ Content and memory: finding the relevant files in the repo, compacting long sess
 Guardrails: asking before risky commands or a push, running in a sandbox
 -->
 
+---
+kodee: false
+---
+
+# Your customized harness
+
+- AGENTS.md (CLAUDE.md)
+- Skills
+- MCP tools
+- Permissions 
+- Technological choices 
+
 
 ---
 kodee: false
@@ -68,6 +80,7 @@ kodee: false
 
 # The language becomes part of the agent harness
 
+TODO: add ... before ready for review
 <div class="mt-20">
   <LangFlow />
 </div>
@@ -79,7 +92,7 @@ kodee: false
 # The language becomes part of the agent harness
 
 <div class="flex flex-col gap-7 w-190 mx-auto mt-14">
-  <LangPair v-click lang="Compiler" lang-icon="i-ph-gear-six" harness="Feedback loop" harness-icon="i-ph-arrows-clockwise" />
+  <LangPair lang="Compiler" lang-icon="i-ph-gear-six" harness="Feedback loop" harness-icon="i-ph-arrows-clockwise" />
   <LangPair v-click lang="Type system" lang-icon="i-ph-brackets-curly" harness="Guardrails" harness-icon="i-ph-lock-simple" />
   <LangPair v-click lang="Language ecosystem" lang-icon="i-ph-package" harness="Toolset" harness-icon="i-ph-wrench" />
 </div>
@@ -89,6 +102,417 @@ The compiler <-> the feedback loop
 The type system <-> the guardrails
 The language ecosystem <-> the toolset
 -->
+
+TODO: search for a quote, "everyone is a technical lead right now"
+- in a sense of being responsible for what others do (sweat-smile)
+- Learning to foresee what can go wrong
+
+What could possible go wrong? (in red)
+
+---
+layout: section
+kodee: false
+---
+
+# Domain nouns
+
+---
+kodee: false
+---
+
+# What could possibly go wrong?
+
+```kotlin
+fun shipOrder(orderId: Long, customerId: Long, itemCode: String)
+```
+
+<v-click>
+
+```kotlin
+shipOrder(customerId, orderId, "MUG-01")
+```
+
+</v-click>
+
+<v-click>
+
+```console
+Shipping MUG-01 (order #42) to customer #7
+Shipping MUG-01 (order #7) to customer #42  ← a stranger gets your mug!
+```
+
+</v-click>
+
+<KtMascot v-click.hide="3" variant="thinking" style="left: 30px; bottom: 5px; height: 180px; width: 180px" />
+<KtMascot v-click variant="waiting" style="left: 50.5px; bottom: 0; height: 190px; width: 152px" />
+<KtMascot v-click variant="wrong-with-parcel" style="right: 47.5px; bottom: 0; height: 190px; width: 237px" />
+
+---
+kodee: false
+---
+
+# One class per noun
+
+```kotlin
+class OrderId(val value: Long)
+class CustomerId(val value: Long)
+class ItemCode(val value: String)
+
+fun shipOrder(orderId: OrderId, customerId: CustomerId, item: ItemCode) { ... }
+```
+
+
+---
+kodee: false
+---
+
+# One **value class** per noun
+
+```kotlin
+@JvmInline value class OrderId(val value: Long)
+@JvmInline value class CustomerId(val value: Long)
+@JvmInline value class ItemCode(val value: String)
+
+fun shipOrder(orderId: OrderId, customerId: CustomerId, item: ItemCode) { ... }
+```
+
+<v-click>
+<div class="error-below">
+
+```kotlin
+shipOrder(customerId, orderId, ItemCode("MUG-01")) // [!error customerId Argument type mismatch: actual type is 'CustomerId', but 'OrderId' was expected.]
+```
+
+</div>
+</v-click>
+
+<v-click>
+
+```kotlin
+shipOrder(orderId, customerId, ItemCode("MUG-01"))
+```
+
+</v-click>
+
+<KtMascot v-click variant="correct-with-parcel" style="right: 47.5px; bottom: 0; height: 190px; width: 237px" />
+
+---
+
+# No overhead
+
+```kotlin
+@JvmInline value class OrderId(val value: Long)
+@JvmInline value class CustomerId(val value: Long)
+@JvmInline value class ItemCode(val value: String)
+
+fun shipOrder(orderId: OrderId, customerId: CustomerId, item: ItemCode) { ... }
+```
+
+<DrawnAnnotation type="circle" text="long" :at="1">
+<DrawnAnnotation type="circle" text="long" occurrence="2" :at="1">
+<DrawnAnnotation type="circle" text="@NotNull String" :at="1">
+
+```
+// under the hood
+public static final void shipOrder_ZfjGAOE(
+    long orderId, long customerId, @NotNull String item
+) { ... }
+```
+
+</DrawnAnnotation>
+</DrawnAnnotation>
+</DrawnAnnotation>
+
+<KtMascot variant="correct-with-parcel" style="right: 47.5px; bottom: 0; height: 190px; width: 237px" />
+
+---
+kodee: false
+---
+
+# One **value class** per noun
+
+<DrawnAnnotation type="underline" text="@JvmInline value class" occurrence="1" :at="1">
+<DrawnAnnotation type="underline" text="@JvmInline value class" occurrence="2" :at="1">
+<DrawnAnnotation type="underline" text="@JvmInline value class" occurrence="3" :at="1" label="Whole categories of mistakes are avoided." :geometry="{ label: { x: 0.38, y: 0.8, width: 0.6 }, connector: { start: { x: 0.064, y: 0.285 }, control: { x: 0.0, y: 0.62 }, end: { x: 0.085, y: 0.8 } } }">
+
+```kotlin
+@JvmInline value class OrderId(val value: Long)
+@JvmInline value class CustomerId(val value: Long)
+@JvmInline value class ItemCode(val value: String)
+
+fun shipOrder(orderId: OrderId, customerId: CustomerId, item: ItemCode) { ... }
+```
+
+<div class="error-below">
+
+```kotlin
+shipOrder(customerId, orderId, ItemCode("MUG-01")) // [!error customerId Argument type mismatch: actual type is 'CustomerId', but 'OrderId' was expected.]
+```
+
+</div>
+
+```kotlin
+shipOrder(orderId, customerId, ItemCode("MUG-01"))
+```
+
+</DrawnAnnotation>
+</DrawnAnnotation>
+</DrawnAnnotation>
+
+
+<KtMascot variant="correct-with-parcel" style="right: 47.5px; bottom: 0; height: 190px; width: 237px" />
+
+---
+layout: section
+kodee: false
+---
+
+# Unsafe on purpose
+
+---
+
+
+# What could possibly go wrong?
+
+```kotlin
+data class Card(val cardNumber: String, val expiry: YearMonth)
+```
+
+<v-click>
+
+```kotlin 
+logger.info("Processing card $cardNumber")
+throw PaymentException("Invalid card: $card")
+```
+
+</v-click>
+
+<v-click>
+
+```console
+Processing card 4242424242424242
+Invalid card: Card(cardNumber=4242424242424242, expiry=...)
+```
+
+</v-click>
+
+<KtMascot v-click.hide="2" variant="thinking" style="left: 30px; bottom: 5px; height: 180px; width: 180px" />
+<KtMascot v-click="2" variant="terrified-leaked-cardnumber" style="left: 30px; bottom: 5px; height: 180px; width: 357px" />
+
+---
+
+# No accidental leaks 
+
+````md magic-move
+```kotlin
+@JvmInline
+value class CardNumber(private val digits: String) {
+
+}
+```
+```kotlin
+@JvmInline
+value class CardNumber(private val digits: String) {
+
+    override fun toString(): String = "****${digits.takeLast(4)}"
+}
+```
+```kotlin
+@JvmInline
+value class CardNumber(private val digits: String) {
+
+    override fun toString(): String = "****${digits.takeLast(4)}"
+
+    fun unmaskedDigits(): String = digits    // the one way out
+}
+```
+````
+
+<v-click>
+
+```console
+Processing card ****4242
+Invalid card: Card(cardNumber=****4242, expiry=...)
+```
+
+<KtMascot variant="approving-masked-card" style="left: 30px; bottom: 5px; height: 180px; width: auto" />
+
+</v-click>
+
+---
+
+# No accidental leaks
+
+<DrawnAnnotation type="circle" text="@RawCardAccess" :at="1">
+
+```kotlin
+@JvmInline
+value class CardNumber(private val digits: String) {
+
+    override fun toString(): String = "****${digits.takeLast(4)}"
+    
+    @RawCardAccess
+    fun unmaskedDigits(): String = digits    // the one way out
+}
+```
+
+</DrawnAnnotation>
+
+```console
+Processing card ****4242
+Invalid card: Card(cardNumber=****4242, expiry=...)
+```
+
+<KtMascot variant="approving-masked-card" style="left: 30px; bottom: 5px; height: 180px; width: auto" />
+
+---
+
+# Revealing the digits is an explicit decision
+
+````md magic-move
+```kotlin
+annotation class RawCardAccess
+```
+
+```kotlin
+@RequiresOptIn(
+    message = "Raw card digit access requires explicit opt-in",
+    level = RequiresOptIn.Level.ERROR,
+)
+annotation class RawCardAccess
+```
+
+```kotlin {1,2,7,8}
+@RequiresOptIn(…)
+annotation class RawCardAccess
+
+@JvmInline
+value class CardNumber(private val digits: String) {
+    …
+    @RawCardAccess
+    fun unmaskedDigits(): String = digits
+}
+```
+````
+
+---
+
+# Revealing the digits is an explicit decision
+
+<InlineCompilerError text="unmaskedDigits()" occurrence="2" message="Raw card digit access requires explicit opt-in">
+
+```kotlin {1,2,7,8,12}
+@RequiresOptIn(…)
+annotation class RawCardAccess
+
+@JvmInline
+value class CardNumber(private val digits: String) {
+    …
+    @RawCardAccess
+    fun unmaskedDigits(): String = digits
+}
+
+fun charge(card: CardNumber, amount: Money) {
+    PaymentGateway.charge(card.unmaskedDigits(), amount)
+}
+```
+</InlineCompilerError>
+
+<style>
+/* Put the diagnostic under the squiggle (aligned with its start) instead of after the line */
+:deep(.inline-compiler-error-message) {
+  left: 333px !important;
+  top: 314px !important;
+  max-width: none !important;
+  white-space: nowrap;
+  transform: none;
+}
+</style>
+
+---
+
+# Revealing the digits is an explicit decision
+
+<DrawnAnnotation type="circle" text="@OptIn(RawCardAccess::class)">
+
+```kotlin {1,2,7,8,11,13}
+@RequiresOptIn(…)
+annotation class RawCardAccess
+
+@JvmInline
+value class CardNumber(private val digits: String) {
+    …
+    @RawCardAccess
+    fun unmaskedDigits(): String = digits
+}
+
+@OptIn(RawCardAccess::class)
+fun charge(card: CardNumber, amount: Money) {
+    PaymentGateway.charge(card.unmaskedDigits(), amount)
+}
+```
+
+</DrawnAnnotation>
+
+---
+
+# Revealing the digits is an explicit decision
+
+<DrawnAnnotation type="underline" text="@OptIn(RawCardAccess::class)" :at="1">
+<DrawnAnnotation type="underline" text="unmaskedDigits()" :at="1">
+
+```kotlin
+@OptIn(RawCardAccess::class)
+fun charge(card: CardNumber, amount: Money) {
+    PaymentGateway.charge(card.unmaskedDigits(), amount)
+}
+```
+
+</DrawnAnnotation>
+</DrawnAnnotation>
+
+
+<v-click>
+
+Without `@OptIn`, a raw-card call doesn't compile.
+
+With it, the call is still possible, but it's an explicit ask for review.
+
+<KtMascot variant="opt-in-raw-card-data-access" style="left: 30px; bottom: 5px; height: 180px; width: auto" />
+
+</v-click>
+
+---
+layout: section
+kodee: false
+---
+
+# Mutability (?)
+
+---
+layout: section
+kodee: false
+---
+
+# Handling errors (?)
+
+
+
+---
+layout: closing
+kodee: false
+# links:
+#   - { label: Slides, value: link to slides }
+#   - { label: Code, value: github.com/you/repo }
+#   - { label: Say hi, value: '@handle' }
+---
+
+# Thank you!
+
+The type says what's allowed
+---
+
+# Extra slides to work on
 
 ---
 
@@ -546,108 +970,6 @@ layout: section
 kodee: false
 ---
 
-# 5. Single-field value classes
-
-One type per domain noun
-
----
-
-# The mistake: two `Long`s side by side
-
-```kotlin
-fun recordPurchase(orderId: Long, customerId: Long, sku: String, quantity: Int)
-
-recordPurchase(customerId, orderId, "MUG-01", 2)
-```
-
-```console
-Customer #7 bought 2 x MUG-01 in order #42
-Customer #42 bought 2 x MUG-01 in order #7  ← swapped, and it compiled!
-```
-
----
-
-# One value class per noun
-
-```kotlin
-@JvmInline value class OrderId(val value: Long)
-@JvmInline value class CustomerId(val value: Long)
-@JvmInline value class Sku(val value: String)
-
-fun recordPurchase(orderId: OrderId, customerId: CustomerId, sku: Sku, quantity: Int)
-```
-
-<v-click>
-
-```kotlin
-recordPurchase(customerId, orderId, Sku("MUG-01"), 2) // [!error customerId Argument type mismatch: actual type is 'CustomerId', but 'OrderId' was expected.]
-```
-
-</v-click>
-
----
-
-# The mistake: a secret in a `String`
-
-```kotlin
-println("Charging $amount to card $cardNumber")
-IllegalStateException("Card $cardNumber declined")
-println(order)
-```
-
-```console
-Charging 25.00 EUR to card 4242424242424242  ← full card number in the log!
-In an exception message: Card 4242424242424242 declined  ← leaked!
-In the order's toString: Order(…, cardNumber=4242424242424242, …)  ← leaked!
-```
-
----
-
-# Compliance in the type system
-
-```kotlin {1|2|3-4|5|all}
-@JvmInline
-value class CardNumber private constructor(private val digits: String) {
-    override fun toString(): String = "**** ${digits.takeLast(4)}"
-    @RawCardAccess
-    fun revealForPaymentGateway(): String = digits    // the one way out
-    companion object { fun parse(raw: String): CardNumber = … }  // the only way in
-}
-```
-
-```console
-Charging 25.00 EUR to card **** 4242
-In an exception message: Card **** 4242 declined
-In the order's toString: Paid(id=#42, customerId=#7, total=25.00 EUR, card=**** 4242)
-```
-
----
-
-# Revealing the digits is an explicit decision
-
-```kotlin
-@RequiresOptIn(
-    message = "Raw card digits may only be sent to the payment gateway",
-    level = RequiresOptIn.Level.ERROR,
-)
-annotation class RawCardAccess
-
-@OptIn(RawCardAccess::class)
-fun charge(card: CardNumber, amount: Money): String =
-    PaymentGateway.charge(card.revealForPaymentGateway(), amount)
-```
-
-<v-click>
-
-Without `@OptIn`, a new raw-card call doesn't compile. With it, the call is still possible, but it's searchable.
-
-</v-click>
-
----
-layout: section
-kodee: false
----
-
 # 6. Multi-field value classes
 
 `-Xfull-value-classes`
@@ -800,15 +1122,3 @@ They are all **explicit, local and searchable**: grep for them in review and CI.
 
 </v-click>
 
----
-layout: closing
-kodee: false
-# links:
-#   - { label: Slides, value: link to slides }
-#   - { label: Code, value: github.com/you/repo }
-#   - { label: Say hi, value: '@handle' }
----
-
-# Thank you!
-
-The type says what's allowed

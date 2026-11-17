@@ -1,4 +1,4 @@
-<!-- Write → compile → test → review, with the error and test-failure loops back to the agent. Builds up over five clicks. -->
+<!-- Write → compile → test → review, with the error and test-failure loops back to the agent. Builds up over five clicks; the sixth highlights the compiler step. -->
 <script setup lang="ts">
 import { useId } from 'vue'
 
@@ -57,7 +57,12 @@ const loopArrowId = `lang-loop-arrow-${id}`
       <svg viewBox="0 0 868 180" width="868" height="180" aria-hidden="true">
         <line x1="640" y1="88" x2="691" y2="88" class="lang-arrow" :marker-end="`url(#${arrowId})`" />
       </svg>
-      <div class="lang-step lang-step--done" style="left: 696px">Ready for review</div>
+      <div class="lang-step" style="left: 696px">Ready for review</div>
+    </div>
+
+    <!-- Last click: highlight the compiler step, the focus of the talk. -->
+    <div v-click class="lang-layer">
+      <div class="lang-step lang-step--focus" style="left: 232px">Compiler checks it</div>
     </div>
   </div>
 </template>
@@ -107,7 +112,7 @@ const loopArrowId = `lang-loop-arrow-${id}`
   text-align: center;
   line-height: 1.15;
 }
-.lang-step--done {
+.lang-step--focus {
   border: none;
   background: #342D4C;
   color: #FFFFFF;
