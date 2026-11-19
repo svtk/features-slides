@@ -745,7 +745,117 @@ kodee: false
 
 # Handling errors
 
+---
+kodee: false
+---
 
+# What could possibly go wrong?
+
+```kotlin
+throw IllegalStateException("This should never happen!")
+```
+
+<KtMascot variant="thinking" style="left: 30px; bottom: 5px; height: 180px; width: 180px" />
+
+---
+
+# Today: bad input becomes an exception
+
+```kotlin
+@JvmInline value class ItemCode(val value: String) {
+    init {
+        require(value.matches(Regex("[A-Z]+-\\d{2}"))) { 
+            "Invalid item code: $value" 
+        }
+    }
+}
+```
+
+<v-click>
+
+```kotlin
+val item = ItemCode(request.param("item"))
+```
+
+```console
+POST /cart → 500 Internal Server Error
+java.lang.IllegalArgumentException: Invalid item code: mug-1
+(should be MUG-01)
+```
+
+</v-click>
+
+---
+
+# The failure should be part of the signature
+
+```kotlin
+error class InvalidItemCode(val input: String)
+
+@JvmInline value class ItemCode private constructor(val value: String) {
+    companion object {
+        fun parse(s: String): ItemCode | InvalidItemCode =
+            if (s.matches(Regex("[A-Z]+-\\d{2}"))) 
+                ItemCode(s) 
+            else 
+                InvalidItemCode(s)
+    }
+}
+```
+
+<v-click>
+
+```kotlin
+val item = ItemCode.parse(request.param("item")).ifError { return it }
+// item: ItemCode from here on
+```
+
+</v-click>
+
+<!--
+Proposal: KEEP-0462, doesn't compile yet. Same idea as the proposed String.toInt(): Int | InvalidFormat in the stdlib. Exceptions stay for bugs; rich errors are for failures the caller can handle.
+-->
+
+---
+
+# Errors compose without wrapper types
+
+```kotlin
+error class InvalidOrderId(val input: String)
+error class OrderNotFound(val id: OrderId)
+
+fun OrderId.Companion.parse(s: String): OrderId | InvalidOrderId
+fun OrderRepository.findById(id: OrderId): Order | OrderNotFound
+
+// Order | InvalidOrderId | OrderNotFound
+val order = OrderId.parse(raw)|.let { orders.findById(it) }
+```
+
+<v-click>
+
+```kotlin
+when (order) {
+    is Order          -> ok(render(order))
+    is InvalidOrderId -> badRequest("Not an order id: ${order.input}")
+    is OrderNotFound  -> notFound("Order #${order.id} not found")
+}
+```
+
+</v-click>
+
+<!--
+|. is the error-safe call: if the left side is an error, it's passed through; otherwise the call runs. The error types add up. The when is exhaustive without else: adding a new error breaks it.
+-->
+
+---
+
+# Future: rich errors
+
+- Proposal: [KEEP-0462](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0462-rich-errors.md)
+
+- Discussion: [KEEP #487](https://github.com/Kotlin/KEEP/discussions/487)
+
+- Feedback: [KT-68296](https://youtrack.jetbrains.com/issue/KT-68296)
 
 ---
 layout: closing
