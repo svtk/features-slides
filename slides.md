@@ -396,6 +396,8 @@ value class CardNumber(private val digits: String) {
 ````
 
 ---
+magic-move
+---
 
 # Revealing the digits is an explicit decision
 
@@ -429,6 +431,8 @@ fun charge(card: CardNumber, amount: Money) {
 }
 </style>
 
+---
+magic-move
 ---
 
 # Revealing the digits is an explicit decision
@@ -487,14 +491,259 @@ layout: section
 kodee: false
 ---
 
-# Mutability (?)
+# Immutability
+
+---
+
+# What could possibly go wrong?
+
+<DrawnAnnotation type="circle" text="var" occurrence="1" :at="1">
+<DrawnAnnotation type="circle" text="var" occurrence="2" :at="1">
+
+```kotlin
+data class Order(val id: OrderId, var status: OrderStatus, var total: Money)
+```
+
+</DrawnAnnotation>
+</DrawnAnnotation>
+
+<v-click at="2">
+
+<DrawnAnnotation type="underline" text='auditService.log("Checkout: ", order)' :at="4" color="#E66D17" label="stores the reference, serializes it later" :geometry="{ label: { x: 0.66, y: 0.72, width: 0.5 }, connector: { start: { x: 0.46, y: 0.37 }, control: { x: 0.58, y: 0.5 }, end: { x: 0.62, y: 0.66 } } }">
+
+```kotlin
+val order = orders.findById(OrderId(42))
+auditService.log("Checkout: ", order)
+refundService.cancel(order)              // order.status = CANCELLED, total = 0
+auditService.log("Cancelled: ", order) 
+```
+
+</DrawnAnnotation>
+
+</v-click>
+
+<v-click at="3">
+
+<DrawnAnnotation type="underline" text="Checkout: CANCELLED, 0.00 EUR" :at="3" color="#E66D17" >
+
+```console
+10:02 Order#42 Checkout: CANCELLED, 0.00 EUR
+10:02 Order#42 Cancelled: CANCELLED, 0.00 EUR
+```
+
+</DrawnAnnotation>
+
+</v-click>
+
+<KtMascot v-click.hide="4" variant="thinking" style="left: 30px; bottom: 5px; height: 180px; width: 180px" />
+<KtMascot v-click="4" variant="face-palm" style="left: 50.5px; bottom: 0; height: 190px; width: 152px" />
+
+
+<!--
+No concurrency here: one thread, in order. The audit log keeps a reference and reads it later (batching, async writes). log() is correct if nobody mutates; cancel() is correct if nobody else holds the order. The bug is only in the combination.
+-->
+
+--- 
+
+# Silently changing the data
+
+The shipping should be free if the total is over 50.00 EUR.
+Otherwise, it costs 4.99 EUR.
+
+Converting to EUR to check that:
+
+<DrawnAnnotation type="underline" text="order.total = order.total.convertTo(EUR)" :at="1" color="#E66D17" label="The order is now in EUR, but it was paid in USD!" :geometry="{ label: { x: 0.6, y: 0.8, width: 0.7 }, connector: { start: { x: 0.538, y: 0.556 }, control: { x: 0.58, y: 0.555 }, end: { x: 0.57, y: 0.745 } } }">
+
+```kotlin
+data class Order(val id: OrderId, var status: OrderStatus, var total: Money)
+
+fun shippingQuote(order: Order): Money {
+    // "normalize" the currency
+    order.total = order.total.convertTo(EUR)   
+    return if (order.total.amountMinor > 5000) Money(0, EUR) else Money(499, EUR)
+}
+```
+
+</DrawnAnnotation>
+
+<KtMascot variant="face-palm" style="left: 50.5px; bottom: 0; height: 190px; width: 152px" />
+
+---
+
+# A cache that never hits
+
+```kotlin
+val quotes = HashMap<Order, Money>()
+
+fun quoteFor(order: Order): Money = quotes.getOrPut(order) { shippingQuote(order) }
+```
+
+```console
+Quote for #42: cache miss, computing…
+Quote for #42: cache miss, computing…  ← the key changed after it was stored!
+```
+
+
+<KtMascot variant="face-palm" style="left: 50.5px; bottom: 0; height: 190px; width: 152px" />
+
+<!--
+getOrPut runs the lambda first and only then puts the key, which by then is the EUR version. A data class's hashCode uses the var properties, so a fresh #42 from the database (in USD) never matches the stored key. The cache only grows, and the caller's order changed currency as a side effect.
+-->
+
+---
+
+# No `var` in a data class
+
+<DrawnAnnotation type="circle" text="val" occurrence="2" :at="1">
+<DrawnAnnotation type="circle" text="val" occurrence="3" :at="1">
+
+```kotlin
+data class Order(val id: OrderId, val status: OrderStatus, val total: Money)
+
+fun cancel(order: Order): Order = 
+    order.copy(status = OrderStatus.CANCELLED, total = Money(0, EUR))
+```
+
+</DrawnAnnotation>
+</DrawnAnnotation>
+
+<v-click :at="2">
+
+```kotlin
+auditService.log("Checkout: ", order) 
+val cancelled = refundService.cancel(order)
+```
+
+```console
+10:02 Order#42 Checkout: PAID, 32.99 EUR
+```
+
+</v-click>
+
+<v-click :at="3">
+
+```kotlin
+order.total = order.total.convertTo(EUR) // [!error total 'val' cannot be reassigned.]
+```
+
+</v-click>
+
+<KtMascot variant="approving" style="left: 50.5px; bottom: 0; height: 190px; width: auto" />
+
+<!--
+A change is now a new value returned to the caller. The audit entry and the cache key can't change under anyone's feet. If the caller drops the result of cancel(), the return value checker catches it.
+-->
+
+---
+layout: important
+---
+
+# Even better: each state stores only its own data
+
+---
+
+# Each state stores only its own data
+
+````md magic-move
+```kotlin
+sealed interface Order {
+}
+```
+
+```kotlin
+sealed interface Order {
+    data class Placed(val total: Money) : Order
+    data class Paid(val total: Money, val card: CardNumber) : Order
+    data class Cancelled(val reason: String, val refund: Money?) : Order
+}
+```
+
+```kotlin
+sealed interface Order {
+    data class Placed(val total: Money) : Order {
+        fun pay(card: CardNumber): Paid
+        fun cancel(): Cancelled
+    }
+    data class Paid(val total: Money, val card: CardNumber) : Order {
+        fun refund(reason: String): Cancelled
+    }
+    data class Cancelled(val reason: String, val refund: Money?) : Order
+}
+```
+````
+<v-click>
+
+```kotlin
+val cancelled = paid.refund("customer request")   
+// the Paid record stays as it was
+```
+
+```console
+10:02 Order#42 Checkout: PAID, 49.99 EUR, card ****4242
+10:02 Order#42 Refund:   CANCELLED, refunded 49.99 EUR
+```
+
+</v-click>
+
+<!--
+No more "total = 0" as a fake value for a cancelled order: a Cancelled order has a refund, not a total. A transition is a function on a specific state that returns the next state.
+-->
+
+---
+layout: important
+---
+
+# Future: deep immutability
+
+---
+
+# Future: deep immutability, checked by the compiler
+
+`val` is shallow: a `val` can still point to a `MutableList` or to an object with `var`s
+
+<DrawnAnnotation type="underline" text="immutable" occurrence="1" :at="2">
+<DrawnAnnotation type="underline" text="immutable" occurrence="2" :at="2">
+<DrawnAnnotation type="underline" text="immutable" occurrence="3" :at="2">
+<DrawnAnnotation type="underline" text="ImmutableList"  :at="3">
+
+```kotlin
+immutable value class Money(val amountMinor: Long, val currency: Currency)
+immutable value class Line(val item: Item, val quantity: Int, val price: Money)
+immutable value class Placed(val lines: ImmutableList<Line>, val total: Money)
+```
+
+</DrawnAnnotation>
+</DrawnAnnotation>
+</DrawnAnnotation>
+</DrawnAnnotation>
+
+<v-click>
+
+- Proposal: [KEEP-0454](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0454-better-immutability-value-classes-MFVC.md), feedback in [KT-77734](https://youtrack.jetbrains.com/projects/KT/issues/KT-77734/Better-immutability-in-Kotlin)
+
+</v-click>
+
+<v-click>
+
+- `immutable` value classes: the compiler checks every property, all the way down
+</v-click>
+
+<v-click>
+
+- `@Immutable` for regular classes and interfaces, immutable collections in the stdlib
+</v-click>
+
+<v-click>
+
+- `copy var` for easy updates: `order.total.amountMinor = 0` compiles to a new `Order`
+</v-click>
 
 ---
 layout: section
 kodee: false
 ---
 
-# Handling errors (?)
+# Handling errors
 
 
 
