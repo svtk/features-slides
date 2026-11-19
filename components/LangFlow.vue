@@ -25,44 +25,49 @@ const loopArrowId = `lang-loop-arrow-${id}`
 
     <div v-click class="lang-layer">
       <svg viewBox="0 0 868 180" width="868" height="180" aria-hidden="true">
-        <line x1="176" y1="88" x2="227" y2="88" class="lang-arrow" :marker-end="`url(#${arrowId})`" />
+        <line x1="164" y1="88" x2="211" y2="88" class="lang-arrow" :marker-end="`url(#${arrowId})`" />
       </svg>
-      <div class="lang-step" style="left: 232px">Compiler checks it</div>
+      <div class="lang-step" style="left: 216px">Compiler checks it</div>
     </div>
 
     <div v-click class="lang-layer">
       <svg viewBox="0 0 868 180" width="868" height="180" aria-hidden="true">
-        <path d="M 292 56 C 272 0, 110 0, 90 54" class="lang-loop" :marker-end="`url(#${loopArrowId})`" />
-        <rect x="128" y="2" width="124" height="24" fill="var(--kt-bg)" />
-        <text x="190" y="19" text-anchor="middle" class="lang-loop-label">error or warning</text>
-      </svg>
-    </div>
-
-    <div v-click class="lang-layer">
-      <svg viewBox="0 0 868 180" width="868" height="180" aria-hidden="true">
-        <line x1="408" y1="88" x2="459" y2="88" class="lang-arrow" :marker-end="`url(#${arrowId})`" />
-      </svg>
-      <div class="lang-step" style="left: 464px">Agent runs tests</div>
-    </div>
-
-    <div v-click class="lang-layer">
-      <svg viewBox="0 0 868 180" width="868" height="180" aria-hidden="true">
-        <path d="M 550 120 C 532 178, 110 178, 90 124" class="lang-loop" :marker-end="`url(#${loopArrowId})`" />
-        <rect x="262" y="146" width="120" height="24" fill="var(--kt-bg)" />
-        <text x="322" y="163" text-anchor="middle" class="lang-loop-label">test failure</text>
+        <path d="M 276 56 C 256 0, 100 0, 80 54" class="lang-loop" :marker-end="`url(#${loopArrowId})`" />
+        <rect x="116" y="2" width="124" height="24" fill="var(--kt-bg)" />
+        <text x="178" y="19" text-anchor="middle" class="lang-loop-label">error or warning</text>
       </svg>
     </div>
 
     <div v-click class="lang-layer">
       <svg viewBox="0 0 868 180" width="868" height="180" aria-hidden="true">
-        <line x1="640" y1="88" x2="691" y2="88" class="lang-arrow" :marker-end="`url(#${arrowId})`" />
+        <line x1="380" y1="88" x2="427" y2="88" class="lang-arrow" :marker-end="`url(#${arrowId})`" />
       </svg>
-      <div class="lang-step" style="left: 696px">Ready for review</div>
+      <div class="lang-step" style="left: 432px">Agent runs tests</div>
+    </div>
+
+    <div v-click class="lang-layer">
+      <svg viewBox="0 0 868 180" width="868" height="180" aria-hidden="true">
+        <path d="M 512 120 C 494 178, 100 178, 80 124" class="lang-loop" :marker-end="`url(#${loopArrowId})`" />
+        <rect x="236" y="146" width="120" height="24" fill="var(--kt-bg)" />
+        <text x="296" y="163" text-anchor="middle" class="lang-loop-label">test failure</text>
+      </svg>
+    </div>
+
+    <div v-click class="lang-layer">
+      <svg viewBox="0 0 868 180" width="868" height="180" aria-hidden="true">
+        <!-- Broken arrow (--..-->): more steps may happen between tests and review. -->
+        <line x1="596" y1="88" x2="632" y2="88" class="lang-arrow" />
+        <circle cx="641" cy="88" r="2" class="lang-dot" />
+        <circle cx="650" cy="88" r="2" class="lang-dot" />
+        <circle cx="659" cy="88" r="2" class="lang-dot" />
+        <line x1="668" y1="88" x2="703" y2="88" class="lang-arrow" :marker-end="`url(#${arrowId})`" />
+      </svg>
+      <div class="lang-step" style="left: 708px">Ready for review</div>
     </div>
 
     <!-- Last click: highlight the compiler step, the focus of the talk. -->
     <div v-click class="lang-layer">
-      <div class="lang-step lang-step--focus" style="left: 232px">Compiler checks it</div>
+      <div class="lang-step lang-step--focus" style="left: 216px">Compiler checks it</div>
     </div>
   </div>
 </template>
@@ -83,6 +88,9 @@ const loopArrowId = `lang-loop-arrow-${id}`
   stroke: var(--kt-muted);
   stroke-width: 2;
 }
+.lang-dot {
+  fill: var(--kt-muted);
+}
 .lang-loop {
   fill: none;
   stroke: var(--kt-accent);
@@ -97,7 +105,7 @@ const loopArrowId = `lang-loop-arrow-${id}`
 .lang-step {
   position: absolute;
   top: 60px;
-  width: 172px;
+  width: 160px;
   height: 56px;
   display: flex;
   align-items: center;
