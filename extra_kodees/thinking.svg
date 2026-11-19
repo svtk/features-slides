@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 160 160" role="img" aria-labelledby="title desc">
   <title id="title">Thinking Kodee</title>
-  <desc id="desc">Kodee considers an idea, looking upward with one hand at the chin and the other arm supporting the elbow. Three purple thought dots float overhead. Transparent background.</desc>
+  <desc id="desc">Kodee considers an idea, looking upward with one hand at the chin and the other arm hanging freely at the side. Three purple thought dots float overhead. Transparent background.</desc>
   <g id="thought-dots" fill="#7F52FF">
     <circle cx="125" cy="34" r="2.3"/>
     <circle cx="138" cy="24" r="3.2"/>
@@ -12,8 +12,8 @@
 <path fill="#7F52FF" d="M52.5,139.1h-8.7c-2.5,0-4.6-2.1-4.6-4.6s2.1-4.6,4.6-4.6h5.1l11.5-45.6c0.6-2.5,3.1-4,5.6-3.3 c2.5,0.6,4,3.1,3.3,5.6L57,135.6C56.5,137.6,54.6,139.1,52.5,139.1z"/><path fill="#7F52FF" d="M97.2,139.1h-8.7c-2.1,0-4-1.4-4.5-3.5L71.7,86.5c-0.6-2.5,0.9-5,3.3-5.6c2.5-0.6,5,0.9,5.6,3.3l11.5,45.6 h5.1c2.5,0,4.6,2.1,4.6,4.6S99.8,139.1,97.2,139.1z"/>
     </g>
     <g id="arms-behind" fill="none" stroke="#7F52FF" stroke-width="9.2" stroke-linecap="round" stroke-linejoin="round">
-      <path id="left-arm" d="M31 67 C20 74 14 88 25 94 C43 104 82 100 113 96"/>
-      <path id="right-upper-arm" d="M111 62 C124 66 133 80 127 89 C124 95 118 98 113 96"/>
+      <path id="right-arm" d="M31 67 C20 76 13 90 10 103"/>
+      <path id="left-upper-arm" d="M111 62 C121 68 123 78 117 86 C113 92 105 94 99 91"/>
     </g>
     <g id="head" transform="rotate(-5 71 60)">
 <path fill="#7F52FF" d="M39,89.8l68.2-4.8c5.3-0.4,9.3-5,9-10.3l-3.8-54c-0.6-8.6-10.8-12.9-17.4-7.2L71.7,33.9 c-1.3,1.1-3.2,1.3-4.7,0.3l-25.9-17c-7.3-4.7-16.8,0.9-16.2,9.6l3.8,53.9C29.1,86.1,33.7,90.1,39,89.8z"/><path fill="#000000" d="M105.6,80.3l-65.7,4.6c-3.3,0.2-6.2-2.3-6.5-5.6l-2.1-30.7c-0.2-3.3,2.3-6.2,5.6-6.5l65.7-4.6c3.3-0.2,6.2,2.3,6.5,5.6 l2.1,30.7C111.5,77.1,109,80,105.6,80.3z"/>
@@ -25,6 +25,6 @@
       </g>
       <path id="mouth" d="M67 75 Q70.5 72.9 74 73.8" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
     </g>
-    <path id="hand-at-chin" d="M113 96 C105 96 92 87 83 78" fill="none" stroke="#7F52FF" stroke-width="9.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="hand-at-chin" d="M99 91 C94 88 88 82 83 78" fill="none" stroke="#7F52FF" stroke-width="9.2" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 </svg>

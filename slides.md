@@ -503,7 +503,7 @@ layout: section
 kodee: false
 ---
 
-# Immutability
+# (Im)mutability
 
 ---
 
@@ -647,59 +647,20 @@ A change is now a new value returned to the caller. The audit entry and the cach
 -->
 
 ---
-layout: important
----
 
-# Even better: each state stores only its own data
+# Is it immutable now?
 
----
-
-# Each state stores only its own data
-
-````md magic-move
-```kotlin
-sealed interface Order {
-}
-```
+<DrawnAnnotation type="underline" text="List<Line>" :at="1">
+<DrawnAnnotation type="underline" text="Money" :at="1">
 
 ```kotlin
-sealed interface Order {
-    data class Placed(val total: Money) : Order
-    data class Paid(val total: Money, val card: CardNumber) : Order
-    data class Cancelled(val reason: String, val refund: Money?) : Order
-}
+data class Placed(val lines: List<Line>, val total: Money)
 ```
 
-```kotlin
-sealed interface Order {
-    data class Placed(val total: Money) : Order {
-        fun pay(card: CardNumber): Paid
-        fun cancel(): Cancelled
-    }
-    data class Paid(val total: Money, val card: CardNumber) : Order {
-        fun refund(reason: String): Cancelled
-    }
-    data class Cancelled(val reason: String, val refund: Money?) : Order
-}
-```
-````
-<v-click>
+</DrawnAnnotation>
+</DrawnAnnotation>
 
-```kotlin
-val cancelled = paid.refund("customer request")   
-// the Paid record stays as it was
-```
-
-```console
-10:02 Order#42 Checkout: PAID, 49.99 EUR, card ****4242
-10:02 Order#42 Refund:   CANCELLED, refunded 49.99 EUR
-```
-
-</v-click>
-
-<!--
-No more "total = 0" as a fake value for a cancelled order: a Cancelled order has a refund, not a total. A transition is a function on a specific state that returns the next state.
--->
+<KtMascot variant="thinking" style="left: 50.5px; bottom: 0; height: 190px; width: auto" />
 
 ---
 layout: important
@@ -738,17 +699,31 @@ immutable value class Placed(val lines: ImmutableList<Line>, val total: Money)
 <v-click>
 
 - `immutable` value classes: the compiler checks every property, all the way down
+
 </v-click>
 
 <v-click>
 
 - `@Immutable` for regular classes and interfaces, immutable collections in the stdlib
+
 </v-click>
 
 <v-click>
 
 - `copy var` for easy updates: `order.total.amountMinor = 0` compiles to a new `Order`
+
 </v-click>
+
+---
+kodee: false
+---
+
+# Learn more: immutability talks
+
+<div class="grid grid-cols-2 gap-8 items-center mt-6">
+  <img src="./images/talk_screenshots/Immutability KotlinConf 2025.png" alt="Immutability talk, KotlinConf 2025" class="w-full max-h-[380px] object-contain rounded shadow" />
+  <img src="./images/talk_screenshots/Immutability KotlinConf 2026.png" alt="Immutability talk, KotlinConf 2026" class="w-full max-h-[380px] object-contain rounded shadow" />
+</div>
 
 ---
 layout: section
@@ -878,21 +853,46 @@ when (order) {
 
 # Future: rich errors
 
+<div class="grid grid-cols-[1fr_1.2fr] gap-8 items-center mt-6">
+<div>
+
 - Proposal: [KEEP-0462](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0462-rich-errors.md)
 
 - Discussion: [KEEP #487](https://github.com/Kotlin/KEEP/discussions/487)
 
 - Feedback: [KT-68296](https://youtrack.jetbrains.com/issue/KT-68296)
 
+</div>
+<img src="./images/talk_screenshots/Rich%20errors%20KotlinConf%202025.png" alt="Rich errors talk, KotlinConf 2025" class="w-full max-h-[380px] object-contain rounded shadow" />
+</div>
 
 ---
 
 # Additional safety from the language
 
-- Domain nouns and using inline value classes
-- Opt-in to unsafe operations
-- Prefer immutability
-- Rich errors in function signatures
+<SafetyGrid />
+
+---
+layout: important
+mascot: drinking
+kodee: false
+---
+
+# Choose your language as part of the agent harness
+
+How well does it set guardrails and help prevent mistakes?
+
+<style>
+.kt-important .kt-body p {
+  font-size: 52px;
+  line-height: 1.2;
+}
+</style>
+
+<!--
+Back to the opening question: the language still matters.
+The type system is the guardrail: the more mistakes it rules out at compile time, the less you have to catch in review.
+-->
 
 ---
 layout: closing

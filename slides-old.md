@@ -1,4 +1,68 @@
 ---
+layout: important
+---
+
+# Each state stores only its own data
+
+---
+
+# Each state stores only its own data
+
+````md magic-move
+```kotlin
+sealed interface Order {
+}
+```
+
+```kotlin
+sealed interface Order {
+    data class Placed(val total: Money) : Order
+    data class Paid(val total: Money, val card: CardNumber) : Order
+    data class Cancelled(val reason: String, val refund: Money?) : Order
+}
+```
+
+```kotlin
+sealed interface Order {
+    data class Placed(val total: Money) : Order {
+        fun pay(card: CardNumber): Paid
+        fun cancel(): Cancelled
+    }
+    data class Paid(val total: Money, val card: CardNumber) : Order {
+        fun refund(reason: String): Cancelled
+    }
+    data class Cancelled(val reason: String, val refund: Money?) : Order
+}
+```
+````
+<v-click>
+
+```kotlin
+val cancelled = paid.refund("customer request")   
+// the Paid record stays as it was
+```
+
+```console
+10:02 Order#42 Checkout: PAID, 49.99 EUR, card ****4242
+10:02 Order#42 Refund:   CANCELLED, refunded 49.99 EUR
+```
+
+</v-click>
+
+<!--
+No more "total = 0" as a fake value for a cancelled order: a Cancelled order has a refund, not a total. A transition is a function on a specific state that returns the next state.
+-->
+
+
+
+
+
+
+
+
+
+
+
 
 # Extra slides to work on
 
