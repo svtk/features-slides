@@ -771,7 +771,7 @@ throw IllegalStateException("This should never happen!")
 
 ---
 
-# Today: bad input becomes an exception
+# Bad input becomes an exception
 
 ```kotlin
 @JvmInline value class ItemCode(val value: String) {
@@ -801,6 +801,9 @@ java.lang.IllegalArgumentException: Invalid item code: mug-1
 
 # The failure should be part of the signature
 
+<DrawnAnnotation type="underline" text="error class InvalidItemCode(val input: String)" :at="1">
+<DrawnAnnotation type="circle" text="ItemCode | InvalidItemCode" :at="1">
+
 ```kotlin
 error class InvalidItemCode(val input: String)
 
@@ -815,7 +818,10 @@ error class InvalidItemCode(val input: String)
 }
 ```
 
-<v-click>
+</DrawnAnnotation>
+</DrawnAnnotation>
+
+<v-click at="2">
 
 ```kotlin
 val item = ItemCode.parse(request.param("item")).ifError { return it }
@@ -832,6 +838,11 @@ Proposal: KEEP-0462, doesn't compile yet. Same idea as the proposed String.toInt
 
 # Errors compose without wrapper types
 
+<DrawnAnnotation type="circle" text="OrderId | InvalidOrderId" :at="1">
+<DrawnAnnotation type="circle" text="Order | OrderNotFound" :at="1">
+<DrawnAnnotation type="circle" text="Order | InvalidOrderId | OrderNotFound" :at="2">
+
+
 ```kotlin
 error class InvalidOrderId(val input: String)
 error class OrderNotFound(val id: OrderId)
@@ -843,7 +854,11 @@ fun OrderRepository.findById(id: OrderId): Order | OrderNotFound
 val order = OrderId.parse(raw)|.let { orders.findById(it) }
 ```
 
-<v-click>
+</DrawnAnnotation>
+</DrawnAnnotation>
+</DrawnAnnotation>
+
+<v-click at="3">
 
 ```kotlin
 when (order) {
@@ -869,13 +884,19 @@ when (order) {
 
 - Feedback: [KT-68296](https://youtrack.jetbrains.com/issue/KT-68296)
 
+
+---
+
+# Additional safety from the language
+
+- Domain nouns and using inline value classes
+- Opt-in to unsafe operations
+- Prefer immutability
+- Rich errors in function signatures
+
 ---
 layout: closing
 kodee: false
-# links:
-#   - { label: Slides, value: link to slides }
-#   - { label: Code, value: github.com/you/repo }
-#   - { label: Say hi, value: '@handle' }
 ---
 
 # Thank you!
