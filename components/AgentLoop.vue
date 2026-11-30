@@ -1,4 +1,8 @@
 <!-- The Think → Act → Observe circle on the "Coding agent harness" slide. -->
+<script setup lang="ts">
+defineProps<{ label: string, think: string, act: string, observe: string }>()
+</script>
+
 <template>
   <div class="agent-loop">
     <svg viewBox="0 0 400 330" width="400" height="330" aria-hidden="true">
@@ -8,16 +12,16 @@
         <path d="M-9,-8 L9,0 L-9,8 Z" transform="translate(200 310) rotate(180)" />
         <path d="M-9,-8 L9,0 L-9,8 Z" transform="translate(83 107.5) rotate(-60)" />
       </g>
-      <text x="200" y="170" text-anchor="middle" class="agent-loop-label">The agent loop</text>
+      <text x="200" y="170" text-anchor="middle" class="agent-loop-label">{{ label }}</text>
     </svg>
     <div class="loop-step" style="left: 136px; top: 12px">
-      <b>Think</b>
+      <b>{{ think }}</b>
     </div>
     <div class="loop-step" style="left: 19px; top: 214px">
-      <b>Observe</b>
+      <b>{{ observe }}</b>
     </div>
     <div class="loop-step" style="left: 253px; top: 214px">
-      <b>Act</b>
+      <b>{{ act }}</b>
     </div>
   </div>
 </template>

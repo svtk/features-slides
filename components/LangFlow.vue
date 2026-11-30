@@ -2,6 +2,15 @@
 <script setup lang="ts">
 import { useId } from 'vue'
 
+defineProps<{
+  write: string
+  compile: string
+  compileError: string
+  test: string
+  testFailure: string
+  review: string
+}>()
+
 // Slidev keeps several slides in the DOM at once; marker ids must be unique.
 const id = useId()
 const arrowId = `lang-arrow-${id}`
@@ -21,20 +30,20 @@ const loopArrowId = `lang-loop-arrow-${id}`
         </marker>
       </defs>
     </svg>
-    <div class="lang-step" style="left: 0">Agent writes code</div>
+    <div class="lang-step" style="left: 0">{{ write }}</div>
 
     <div v-click class="lang-layer">
       <svg viewBox="0 0 868 180" width="868" height="180" aria-hidden="true">
         <line x1="164" y1="88" x2="211" y2="88" class="lang-arrow" :marker-end="`url(#${arrowId})`" />
       </svg>
-      <div class="lang-step" style="left: 216px">Compiler checks it</div>
+      <div class="lang-step" style="left: 216px">{{ compile }}</div>
     </div>
 
     <div v-click class="lang-layer">
       <svg viewBox="0 0 868 180" width="868" height="180" aria-hidden="true">
         <path d="M 276 56 C 256 0, 100 0, 80 54" class="lang-loop" :marker-end="`url(#${loopArrowId})`" />
         <rect x="116" y="2" width="124" height="24" fill="var(--kt-bg)" />
-        <text x="178" y="19" text-anchor="middle" class="lang-loop-label">error or warning</text>
+        <text x="178" y="19" text-anchor="middle" class="lang-loop-label">{{ compileError }}</text>
       </svg>
     </div>
 
@@ -42,14 +51,14 @@ const loopArrowId = `lang-loop-arrow-${id}`
       <svg viewBox="0 0 868 180" width="868" height="180" aria-hidden="true">
         <line x1="380" y1="88" x2="427" y2="88" class="lang-arrow" :marker-end="`url(#${arrowId})`" />
       </svg>
-      <div class="lang-step" style="left: 432px">Agent runs tests</div>
+      <div class="lang-step" style="left: 432px">{{ test }}</div>
     </div>
 
     <div v-click class="lang-layer">
       <svg viewBox="0 0 868 180" width="868" height="180" aria-hidden="true">
         <path d="M 512 120 C 494 178, 100 178, 80 124" class="lang-loop" :marker-end="`url(#${loopArrowId})`" />
         <rect x="236" y="146" width="120" height="24" fill="var(--kt-bg)" />
-        <text x="296" y="163" text-anchor="middle" class="lang-loop-label">test failure</text>
+        <text x="296" y="163" text-anchor="middle" class="lang-loop-label">{{ testFailure }}</text>
       </svg>
     </div>
 
@@ -62,12 +71,12 @@ const loopArrowId = `lang-loop-arrow-${id}`
         <circle cx="659" cy="88" r="2" class="lang-dot" />
         <line x1="668" y1="88" x2="703" y2="88" class="lang-arrow" :marker-end="`url(#${arrowId})`" />
       </svg>
-      <div class="lang-step" style="left: 708px">Ready for review</div>
+      <div class="lang-step" style="left: 708px">{{ review }}</div>
     </div>
 
     <!-- Last click: highlight the compiler step, the focus of the talk. -->
     <div v-click class="lang-layer">
-      <div class="lang-step lang-step--focus" style="left: 216px">Compiler checks it</div>
+      <div class="lang-step lang-step--focus" style="left: 216px">{{ compile }}</div>
     </div>
   </div>
 </template>

@@ -34,7 +34,10 @@ kodee: false
 # Agent = Model + Harness
 
 <div class="grid grid-cols-[1fr_1.4fr] gap-8 items-center mt-8">
-  <HorseTerms />
+  <div>
+    <HorseTerm term="Model" note='brings the "horsepower"' />
+    <HorseTerm term="Harness" note="turns it into work" />
+  </div>
   <img src="./images/horse-harness.svg" alt="A horse pulling a racing cart, a driver holding the reins" class="w-full" />
 </div>
 
@@ -45,8 +48,13 @@ kodee: false
 # Agent = Model + Harness
 
 <div class="grid grid-cols-[400px_310px] gap-16 items-center justify-center mt-10">
-  <AgentLoop />
-  <HarnessParts />
+  <AgentLoop label="The agent loop" think="Think" act="Act" observe="Observe" />
+  <HarnessParts>
+    <HarnessPart icon="i-ph-book-open" title="Instructions" />
+    <HarnessPart icon="i-ph-wrench" title="Tools" />
+    <HarnessPart icon="i-ph-database" title="Context and memory" />
+    <HarnessPart icon="i-ph-lock-simple" title="Guardrails" />
+  </HarnessParts>
 </div>
 
 <!--
@@ -68,7 +76,13 @@ kodee: false
 # Your customized harness
 
 <div class="mt-20">
-  <CustomHarness />
+  <CustomHarness>
+    <CustomHarnessCard icon="i-ph-file-text" title="AGENTS.md" note="(CLAUDE.md)" />
+    <CustomHarnessCard icon="i-ph-graduation-cap" title="Skills" />
+    <CustomHarnessCard icon="i-ph-plugs-connected" title="MCP tools" />
+    <CustomHarnessCard icon="i-ph-shield-check" title="Permissions" />
+    <CustomHarnessCard icon="i-ph-stack" title="Technological choices" />
+  </CustomHarness>
 </div>
 
 
@@ -79,7 +93,14 @@ kodee: false
 # The language becomes part of the agent harness
 
 <div class="mt-20">
-  <LangFlow />
+  <LangFlow
+    write="Agent writes code"
+    compile="Compiler checks it"
+    compile-error="error or warning"
+    test="Agent runs tests"
+    test-failure="test failure"
+    review="Ready for review"
+  />
 </div>
 
 ---
@@ -870,7 +891,12 @@ when (order) {
 
 # Additional safety from the language
 
-<SafetyGrid />
+<SafetyGrid>
+  <SafetyCard v-click icon="i-ph-tag" title="Domain nouns" code="value class OrderId(val value: Long)">Inline value classes</SafetyCard>
+  <SafetyCard v-click icon="i-ph-lock-key" title="Unsafe on purpose" code="@OptIn(RawCardAccess::class)">Opt-in to dangerous operations</SafetyCard>
+  <SafetyCard v-click icon="i-ph-snowflake" title="Immutability" code="data class Order(val items: List&lt;Item&gt;)">Prefer <code>val</code> and read-only data</SafetyCard>
+  <SafetyCard v-click icon="i-ph-warning-circle" title="Rich errors" code="fun parse(s: String): OrderId | InvalidOrderId">Failures are part of the signature</SafetyCard>
+</SafetyGrid>
 
 ---
 layout: important
